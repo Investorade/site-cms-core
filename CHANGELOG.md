@@ -1,5 +1,18 @@
 # Release notes
 
+## 1.8.0
+
+Schema markup and canonical URLs typed in the CMS, page by page:
+
+- SEO → Advanced → **Extra schema (JSON-LD)** on pages, Designs pages and blog posts: structured data pasted or typed
+  in the CMS (e.g. a Service, Offer or Event; a pasted <script> tag is fine), output after the site's own schema
+  (Organization, WebPage, breadcrumbs, FAQs). Checked at build: invalid JSON is left out with a warning, so the page
+  still works; "@context" is added when missing; text can't close the script tag.
+- Blog posts get **Canonical URL** under SEO → Advanced (pages and Designs pages already had it).
+- The AI connector can change Site settings → SEO by page (seo-pages) on sites that have it (Injectco).
+
+Nothing changes on a page until something is typed in.
+
 ## 1.7.0
 
 Site settings → Brand for the AI connector and the AI builder: on sites that have a Brand settings file (brand: the

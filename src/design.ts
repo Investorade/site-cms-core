@@ -185,6 +185,8 @@ export function createDesignSchema({ siteName }: { siteName: string }) {
 				robots: z.string().default('index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1'),
 				date_published: z.string().optional(),
 				date_modified: z.string().optional(),
+				// SEO → Advanced → Extra schema (JSON-LD): output after the site's own schema (lib/extra-schema).
+				schema: z.string().optional(),
 			}),
 			sections: z.preprocess((v) => v ?? [], z.array(designSection)),
 		})

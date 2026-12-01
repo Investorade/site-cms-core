@@ -2,6 +2,7 @@
 import site from '@site/data/site.json';
 import { absoluteUrl } from '../dist/lib/links.js';
 import type { PageSeo } from '../dist/schemas.js';
+import { extraSchema } from '../dist/lib/extra-schema.js';
 
 /**
  * JSON-LD graph matching the Yoast SEO (+ Local SEO) output of the WordPress site.
@@ -114,6 +115,10 @@ const graph = [
 ];
 
 const json = JSON.stringify({ '@context': 'https://schema.org', '@graph': graph }).replace(/</g, '\\u003c');
+// SEO → Advanced → Extra schema (JSON-LD), checked: invalid JSON is left out with a build warning.
+const extra = extraSchema((seo as { schema?: string } | undefined)?.schema);
+if (extra.error) console.warn(`[SchemaOrg] ${Astro.url.pathname}: Extra schema ${extra.error}; left out.`);
 ---
 
 <script is:inline type="application/ld+json" set:html={json} />
+{extra.scripts.map((s) => <script is:inline type="application/ld+json" set:html={s} />)}

@@ -79,6 +79,8 @@ export function createPageSchema({ siteName, contentBlock }) {
             robots: z.string().default('index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1'),
             date_published: z.string().optional(),
             date_modified: z.string().optional(),
+            // SEO → Advanced → Extra schema (JSON-LD): output after the site's own schema (lib/extra-schema).
+            schema: z.string().optional(),
         }),
         content_blocks: z.preprocess((value) => value ?? [], z.array(contentBlock)),
     })
@@ -107,6 +109,8 @@ const postFields = {
     advanced: group({
         hide_from_search: z.boolean().default(false),
         robots: z.string().default('index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1'),
+        canonical: z.string().optional(),
+        schema: z.string().optional(),
     }),
 };
 export function createPostSchema({ siteName, extend }) {
@@ -129,7 +133,7 @@ export function createPostSchema({ siteName, extend }) {
                 og_image: post.image,
                 date_published: post.date.toISOString(),
                 date_modified: (post.updated ?? post.date).toISOString(),
-                canonical: undefined,
+                canonical: (advanced.canonical || undefined),
             },
         };
     });

@@ -33,6 +33,8 @@ const AI_SETTINGS = {
     navigation: [],
     // Site settings → Brand (colours, fonts, button corners), on sites that have it (site-starter 2026-12 and later).
     brand: [],
+    // Site settings → SEO by page (canonical and extra schema by address), on sites that have it (Injectco).
+    'seo-pages': [],
     header: ['logo'],
     footer: ['logo', 'holdings'],
     cta: [],
