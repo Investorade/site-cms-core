@@ -35,6 +35,8 @@ const FORM_LOCKS = ['form.name', 'form.endpoint', 'form.redirect', 'form.turnsti
 const AI_SETTINGS: Record<string, string[]> = {
 	site: ['url', 'discourage_search_engines', 'locale', 'language', 'favicon', 'tracking', 'schema.logo'],
 	navigation: [],
+	// Site settings → Brand (colours, fonts, button corners), on sites that have it (site-starter 2026-12 and later).
+	brand: [],
 	header: ['logo'],
 	footer: ['logo', 'holdings'],
 	cta: [],
