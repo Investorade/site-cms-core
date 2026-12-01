@@ -1952,6 +1952,11 @@ export declare const designPath: (id: string, data: {
     slug?: string;
 }) => string;
 /** A colour or gradient for a style attribute, or '' if it could do anything else (url(), ;, {}). */
+/**
+ * A heading's text as HTML: escaped, with **parts** in <strong> (two-tone headings: style them with the section's
+ * CSS, e.g. h2 strong{color:#e1c375}) and line breaks kept (<br>). Nothing else is HTML.
+ */
+export declare function headingHtml(text: unknown): string;
 export declare function safeColor(value: unknown): string;
 /** A YouTube or Vimeo address as its embed address, or '' for anything else. */
 export declare function videoEmbed(url: string): string;

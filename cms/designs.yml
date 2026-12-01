@@ -126,7 +126,7 @@ fields:
                 fields:
                   - { name: hidden, label: Hide, widget: boolean, default: false, required: false }
                   - { name: eyebrow, label: Small text above, required: false }
-                  - { name: text, label: Heading }
+                  - { name: text, label: Heading, widget: text, hint: "**Words in stars** stand out (style them with the section CSS: strong{…}); a new line breaks the heading." }
                   - { name: level, label: Level, widget: select, default: h2, options: [h1, h2, h3, h4], hint: "One h1 per page: the main heading." }
                   - { name: size, label: Size, widget: select, default: large, options: [small, medium, large, xlarge, huge] }
                   - { name: align, label: Alignment, widget: select, required: false, options: [left, center, right] }

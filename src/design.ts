@@ -216,6 +216,15 @@ export const designPath = (id: string, data: { slug?: string }) => (data.slug?.t
 // ── Helpers for the components ──
 
 /** A colour or gradient for a style attribute, or '' if it could do anything else (url(), ;, {}). */
+/**
+ * A heading's text as HTML: escaped, with **parts** in <strong> (two-tone headings: style them with the section's
+ * CSS, e.g. h2 strong{color:#e1c375}) and line breaks kept (<br>). Nothing else is HTML.
+ */
+export function headingHtml(text: unknown): string {
+	const esc = String(text ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+	return esc.replace(/\*\*(.+?)\*\*/gs, '<strong>$1</strong>').replace(/\r?\n/g, '<br>');
+}
+
 export function safeColor(value: unknown): string {
 	const v = typeof value === 'string' ? value.trim() : '';
 	if (!v || v.length > 300 || /[;{}<>\\"]|url\s*\(|expression|javascript/i.test(v)) return '';

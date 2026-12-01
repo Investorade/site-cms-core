@@ -4,7 +4,7 @@ import Form from './Form.astro';
 import { md } from '../../dist/lib/markdown.js';
 import { isSafeUrl, sanitizeDesignHtml } from '../../dist/lib/sanitize-html.js';
 import { scopeCss } from '../../dist/lib/design-css.js';
-import { customSectionName, safeColor, videoEmbed, type CustomBlock, type DesignBlock } from '../../dist/design.js';
+import { customSectionName, headingHtml, safeColor, videoEmbed, type CustomBlock, type DesignBlock } from '../../dist/design.js';
 
 interface Props {
 	block: DesignBlock;
@@ -41,10 +41,10 @@ const align = 'align' in block && block.align ? `dz-align-${block.align}` : '';
 	block._type === 'heading' && (
 		<div class:list={['dz-block dz-heading', align]} style={safeColor(block.color) ? `color:${safeColor(block.color)}` : undefined}>
 			{block.eyebrow && <p class="dz-eyebrow">{block.eyebrow}</p>}
-			{block.level === 'h1' && <h1 class={`dz-h dz-h-${block.size}`}>{block.text}</h1>}
-			{block.level === 'h2' && <h2 class={`dz-h dz-h-${block.size}`}>{block.text}</h2>}
-			{block.level === 'h3' && <h3 class={`dz-h dz-h-${block.size}`}>{block.text}</h3>}
-			{block.level === 'h4' && <h4 class={`dz-h dz-h-${block.size}`}>{block.text}</h4>}
+			{block.level === 'h1' && <h1 class={`dz-h dz-h-${block.size}`} set:html={headingHtml(block.text)} />}
+			{block.level === 'h2' && <h2 class={`dz-h dz-h-${block.size}`} set:html={headingHtml(block.text)} />}
+			{block.level === 'h3' && <h3 class={`dz-h dz-h-${block.size}`} set:html={headingHtml(block.text)} />}
+			{block.level === 'h4' && <h4 class={`dz-h dz-h-${block.size}`} set:html={headingHtml(block.text)} />}
 		</div>
 	)
 }
@@ -87,7 +87,7 @@ const align = 'align' in block && block.align ? `dz-align-${block.align}` : '';
 			{one && <img class="dz-card__img" src={one.src} alt={one.alt} width={one.width} height={one.height} loading="lazy" decoding="async" />}
 			<div class="dz-card__body">
 				{block.eyebrow && <p class="dz-eyebrow">{block.eyebrow}</p>}
-				{block.heading && <h3 class="dz-h dz-h-small">{block.heading}</h3>}
+				{block.heading && <h3 class="dz-h dz-h-small" set:html={headingHtml(block.heading)} />}
 				{block.text && <div class="dz-text" set:html={md(block.text)} />}
 				{block.button && (
 					<a class="dz-btn dz-btn-primary dz-btn-small" href={href(block.button.link) ?? '#'}>

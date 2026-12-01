@@ -124,6 +124,12 @@ export const designSchema = createDesignSchema({ siteName });
   `--design-header-offset` when it's shown. See Henderson, Injectco or site-starter for the three kinds.
 - Form blocks send to the shared forms service with one of the site's form IDs (its recipients stay in Site settings).
 
+## Two-tone headings (Designs)
+
+A heading's **starred words** are `<strong>` (and a new line is a line break), so a design can colour or weigh part
+of a heading differently with the section's CSS (`h2 strong { color: #e1c375; font-weight: 500 }`). `headingHtml()`
+in `design.ts`; the rest of the heading stays plain text.
+
 ## Page fonts (Designs)
 
 A design page can pick its own heading and body fonts (CMS → Designs → Page style), from `lib/design-fonts.ts`
