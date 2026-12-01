@@ -24,6 +24,16 @@ backend:
 media_folder: public/uploads
 public_folder: /uploads
 
+# Photos uploaded in the CMS are made WebP (smaller files in the repository and on the site), at most 2400 px, in the
+# editor's browser before they're saved. GIFs stay as they are (animations), and so do WebP and SVG files. A site can
+# change this in its cms/site.yml (media_libraries:).
+media_libraries:
+  default:
+    config:
+      transformations:
+        jpeg: { format: webp, quality: 85, width: 2400, height: 2400 }
+        png: { format: webp, quality: 85, width: 2400, height: 2400 }
+
 output:
   # Leave out optional fields that are empty, so the site's own defaults apply
   # (e.g. an empty canonical URL falls back to the page URL).
