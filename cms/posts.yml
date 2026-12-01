@@ -69,3 +69,5 @@ fields:
     fields:
       - { name: hide_from_search, label: Search engine visibility, widget: boolean, after_input: Hide this post from search engines, required: false, default: false }
       - { name: robots, label: Robots, required: false, default: "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" }
+      - { name: canonical, label: Canonical URL, type: url, required: false, hint: Leave empty to use this post's own URL. }
+      - { name: schema, label: Extra schema (JSON-LD), widget: code, default_language: json, allow_language_selection: false, output_code_only: true, required: false, hint: "Structured data for this page on top of the site's own (Organization, WebPage, breadcrumbs, FAQs): paste JSON-LD, e.g. { \"@type\": \"Service\", \"name\": … } or a list of them; a pasted <script> tag is fine. Invalid JSON is left out (the page still works). Check it with Google's Rich Results Test." }

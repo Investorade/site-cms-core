@@ -89,6 +89,7 @@ export declare function createPageSchema<B extends z.ZodType>({ siteName, conten
         robots: z.ZodDefault<z.ZodString>;
         date_published: z.ZodOptional<z.ZodString>;
         date_modified: z.ZodOptional<z.ZodString>;
+        schema: z.ZodOptional<z.ZodString>;
     }, z.core.$strip>, unknown>;
     content_blocks: z.ZodPreprocess<z.ZodArray<B>, unknown>;
 }, z.core.$strip>, z.ZodTransform<{
@@ -98,6 +99,7 @@ export declare function createPageSchema<B extends z.ZodType>({ siteName, conten
         canonical?: string | undefined;
         date_published?: string | undefined;
         date_modified?: string | undefined;
+        schema?: string | undefined;
         og_type: string;
         og_title?: string | undefined;
         og_image?: {
@@ -137,6 +139,7 @@ export declare function createPageSchema<B extends z.ZodType>({ siteName, conten
         canonical?: string | undefined;
         date_published?: string | undefined;
         date_modified?: string | undefined;
+        schema?: string | undefined;
     };
     content_blocks: z.core.output<B>[];
 }>>;
@@ -164,6 +167,8 @@ export declare function createPostSchema<E extends z.ZodRawShape = {}>({ siteNam
     advanced: z.ZodPreprocess<z.ZodObject<{
         hide_from_search: z.ZodDefault<z.ZodBoolean>;
         robots: z.ZodDefault<z.ZodString>;
+        canonical: z.ZodOptional<z.ZodString>;
+        schema: z.ZodOptional<z.ZodString>;
     }, z.core.$strip>, unknown>;
 } & { -readonly [P in keyof E]: E[P]; } : ({
     title: z.ZodString;
@@ -186,6 +191,8 @@ export declare function createPostSchema<E extends z.ZodRawShape = {}>({ siteNam
     advanced: z.ZodPreprocess<z.ZodObject<{
         hide_from_search: z.ZodDefault<z.ZodBoolean>;
         robots: z.ZodDefault<z.ZodString>;
+        canonical: z.ZodOptional<z.ZodString>;
+        schema: z.ZodOptional<z.ZodString>;
     }, z.core.$strip>, unknown>;
 } extends infer T_1 extends z.core.util.SomeObject ? { [K in keyof T_1 as K extends keyof E ? never : K]: T_1[K]; } : never) & { [K_1 in keyof { -readonly [P in keyof E]: E[P]; }]: { -readonly [P in keyof E]: E[P]; }[K_1]; }) extends infer T ? { [k in keyof T]: T[k]; } : never, z.core.$strip>, z.ZodTransform<Awaited<Omit<z.core.$InferObjectOutput<(("seo" | "image" | "date" | "title" | "draft" | "advanced" | "slug" | "updated" | "excerpt") & keyof E extends never ? {
     title: z.ZodString;
@@ -208,6 +215,8 @@ export declare function createPostSchema<E extends z.ZodRawShape = {}>({ siteNam
     advanced: z.ZodPreprocess<z.ZodObject<{
         hide_from_search: z.ZodDefault<z.ZodBoolean>;
         robots: z.ZodDefault<z.ZodString>;
+        canonical: z.ZodOptional<z.ZodString>;
+        schema: z.ZodOptional<z.ZodString>;
     }, z.core.$strip>, unknown>;
 } & { -readonly [P in keyof E]: E[P]; } : ({
     title: z.ZodString;
@@ -230,6 +239,8 @@ export declare function createPostSchema<E extends z.ZodRawShape = {}>({ siteNam
     advanced: z.ZodPreprocess<z.ZodObject<{
         hide_from_search: z.ZodDefault<z.ZodBoolean>;
         robots: z.ZodDefault<z.ZodString>;
+        canonical: z.ZodOptional<z.ZodString>;
+        schema: z.ZodOptional<z.ZodString>;
     }, z.core.$strip>, unknown>;
 } extends infer T_3 extends z.core.util.SomeObject ? { [K in keyof T_3 as K extends keyof E ? never : K]: T_3[K]; } : never) & { [K_1 in keyof { -readonly [P in keyof E]: E[P]; }]: { -readonly [P in keyof E]: E[P]; }[K_1]; }) extends infer T_2 ? { [k in keyof T_2]: T_2[k]; } : never, {}> & {
     title: string;
@@ -244,6 +255,8 @@ export declare function createPostSchema<E extends z.ZodRawShape = {}>({ siteNam
     advanced: {
         hide_from_search: boolean;
         robots: string;
+        canonical?: string | undefined;
+        schema?: string | undefined;
     };
     slug?: string | undefined;
     updated?: Date | undefined;
@@ -277,6 +290,8 @@ export declare function createPostSchema<E extends z.ZodRawShape = {}>({ siteNam
             advanced: z.ZodPreprocess<z.ZodObject<{
                 hide_from_search: z.ZodDefault<z.ZodBoolean>;
                 robots: z.ZodDefault<z.ZodString>;
+                canonical: z.ZodOptional<z.ZodString>;
+                schema: z.ZodOptional<z.ZodString>;
             }, z.core.$strip>, unknown>;
         } & { -readonly [P in keyof E]: E[P]; } : ({
             title: z.ZodString;
@@ -299,6 +314,8 @@ export declare function createPostSchema<E extends z.ZodRawShape = {}>({ siteNam
             advanced: z.ZodPreprocess<z.ZodObject<{
                 hide_from_search: z.ZodDefault<z.ZodBoolean>;
                 robots: z.ZodDefault<z.ZodString>;
+                canonical: z.ZodOptional<z.ZodString>;
+                schema: z.ZodOptional<z.ZodString>;
             }, z.core.$strip>, unknown>;
         } extends infer T_5 extends z.core.util.SomeObject ? { [K in keyof T_5 as K extends keyof E ? never : K]: T_5[K]; } : never) & { [K_1 in keyof { -readonly [P in keyof E]: E[P]; }]: { -readonly [P in keyof E]: E[P]; }[K_1]; }) extends infer T_4 ? { [k in keyof T_4]: T_4[k]; } : never, {}> & {
             title: string;
@@ -313,6 +330,8 @@ export declare function createPostSchema<E extends z.ZodRawShape = {}>({ siteNam
             advanced: {
                 hide_from_search: boolean;
                 robots: string;
+                canonical?: string | undefined;
+                schema?: string | undefined;
             };
             slug?: string | undefined;
             updated?: Date | undefined;
@@ -344,6 +363,8 @@ export declare function createPostSchema<E extends z.ZodRawShape = {}>({ siteNam
             advanced: z.ZodPreprocess<z.ZodObject<{
                 hide_from_search: z.ZodDefault<z.ZodBoolean>;
                 robots: z.ZodDefault<z.ZodString>;
+                canonical: z.ZodOptional<z.ZodString>;
+                schema: z.ZodOptional<z.ZodString>;
             }, z.core.$strip>, unknown>;
         } & { -readonly [P in keyof E]: E[P]; } : ({
             title: z.ZodString;
@@ -366,6 +387,8 @@ export declare function createPostSchema<E extends z.ZodRawShape = {}>({ siteNam
             advanced: z.ZodPreprocess<z.ZodObject<{
                 hide_from_search: z.ZodDefault<z.ZodBoolean>;
                 robots: z.ZodDefault<z.ZodString>;
+                canonical: z.ZodOptional<z.ZodString>;
+                schema: z.ZodOptional<z.ZodString>;
             }, z.core.$strip>, unknown>;
         } extends infer T_7 extends z.core.util.SomeObject ? { [K in keyof T_7 as K extends keyof E ? never : K]: T_7[K]; } : never) & { [K_1 in keyof { -readonly [P in keyof E]: E[P]; }]: { -readonly [P in keyof E]: E[P]; }[K_1]; }) extends infer T_6 ? { [k in keyof T_6]: T_6[k]; } : never, {}> & {
             title: string;
@@ -380,6 +403,8 @@ export declare function createPostSchema<E extends z.ZodRawShape = {}>({ siteNam
             advanced: {
                 hide_from_search: boolean;
                 robots: string;
+                canonical?: string | undefined;
+                schema?: string | undefined;
             };
             slug?: string | undefined;
             updated?: Date | undefined;
@@ -395,6 +420,7 @@ export declare function createPostSchema<E extends z.ZodRawShape = {}>({ siteNam
         canonical: string | undefined;
         hide_from_search: boolean;
         robots: string;
+        schema?: string | undefined;
         title: string;
         description: string;
         focus_keyword: string | undefined;
@@ -420,6 +446,8 @@ export declare function createPostSchema<E extends z.ZodRawShape = {}>({ siteNam
     advanced: z.ZodPreprocess<z.ZodObject<{
         hide_from_search: z.ZodDefault<z.ZodBoolean>;
         robots: z.ZodDefault<z.ZodString>;
+        canonical: z.ZodOptional<z.ZodString>;
+        schema: z.ZodOptional<z.ZodString>;
     }, z.core.$strip>, unknown>;
 } & { -readonly [P in keyof E]: E[P]; } : ({
     title: z.ZodString;
@@ -442,6 +470,8 @@ export declare function createPostSchema<E extends z.ZodRawShape = {}>({ siteNam
     advanced: z.ZodPreprocess<z.ZodObject<{
         hide_from_search: z.ZodDefault<z.ZodBoolean>;
         robots: z.ZodDefault<z.ZodString>;
+        canonical: z.ZodOptional<z.ZodString>;
+        schema: z.ZodOptional<z.ZodString>;
     }, z.core.$strip>, unknown>;
 } extends infer T_9 extends z.core.util.SomeObject ? { [K in keyof T_9 as K extends keyof E ? never : K]: T_9[K]; } : never) & { [K_1 in keyof { -readonly [P in keyof E]: E[P]; }]: { -readonly [P in keyof E]: E[P]; }[K_1]; }) extends infer T_8 ? { [k in keyof T_8]: T_8[k]; } : never, {}>>>;
 /** What the SEO components read: a page's or post's merged `seo`. */

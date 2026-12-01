@@ -1059,6 +1059,7 @@ export declare function createDesignSchema({ siteName }: {
         robots: z.ZodDefault<z.ZodString>;
         date_published: z.ZodOptional<z.ZodString>;
         date_modified: z.ZodOptional<z.ZodString>;
+        schema: z.ZodOptional<z.ZodString>;
     }, z.core.$strip>, unknown>;
     sections: z.ZodPreprocess<z.ZodArray<z.ZodObject<{
         name: z.ZodPipe<z.ZodOptional<z.ZodNullable<z.ZodString>>, z.ZodTransform<string, string | null | undefined>>;
@@ -1445,6 +1446,7 @@ export declare function createDesignSchema({ siteName }: {
         canonical?: string | undefined;
         date_published?: string | undefined;
         date_modified?: string | undefined;
+        schema?: string | undefined;
         og_type: string;
         og_title?: string | undefined;
         og_image?: {
@@ -1701,6 +1703,7 @@ export declare function createDesignSchema({ siteName }: {
         canonical?: string | undefined;
         date_published?: string | undefined;
         date_modified?: string | undefined;
+        schema?: string | undefined;
     };
     sections: {
         name: string;
