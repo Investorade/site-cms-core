@@ -1,5 +1,10 @@
 # Release notes
 
+## 1.8.1
+
+The SEO score works on sites whose pages are content files (Injectco): the SEO report links each page to its CMS
+  file (by its preview_path) and reads its SEO → Focus keyword, so the editor's SEO panel and the SEO page score them.
+
 ## 1.8.0
 
 Schema markup and canonical URLs typed in the CMS, page by page:
@@ -10,8 +15,6 @@ Schema markup and canonical URLs typed in the CMS, page by page:
   still works; "@context" is added when missing; text can't close the script tag.
 - Blog posts get **Canonical URL** under SEO → Advanced (pages and Designs pages already had it).
 - The AI connector can change Site settings → SEO by page (seo-pages) on sites that have it (Injectco).
-- The SEO score works on sites whose pages are content files (Injectco): the SEO report links each page to its CMS
-  file (by its preview_path) and reads its SEO → Focus keyword, so the editor's SEO panel and the SEO page score them.
 
 Nothing changes on a page until something is typed in.
 
