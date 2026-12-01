@@ -1,5 +1,11 @@
 # Release notes
 
+## 1.6.1
+
+Photos uploaded in the CMS are made WebP, at most 2400 px, in the browser before they're saved: smaller files in the
+repository and on the site. JPG and PNG only; GIFs (animations), WebP and SVG files stay as they are. Existing images
+don't change. A site can change it in its cms/site.yml (media_libraries:).
+
 ## 1.6.0 (2026-11-28)
 
 Designs: free-design pages, for any layout, with or without the site's header and footer (PPC landing pages). Nothing
