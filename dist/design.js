@@ -171,7 +171,7 @@ export function createDesignSchema({ siteName }) {
         slug: z.string().regex(DESIGN_ADDRESS, 'An address: lower case words with dashes, optionally in folders (e.g. lp/botox-special).').optional(),
         header: z.boolean().default(true),
         footer: z.boolean().default(true),
-        page: group({ background: text, text_color: text, custom_css: text }),
+        page: group({ background: text, text_color: text, heading_font: text, body_font: text, custom_css: text }),
         seo: seoGroup,
         social: group({ og_title: z.string().optional(), og_type: z.string().default('website'), og_image: image.optional() }),
         advanced: group({

@@ -1055,6 +1055,8 @@ export declare function createDesignSchema({ siteName }: {
     page: z.ZodPreprocess<z.ZodObject<{
         background: z.ZodPipe<z.ZodOptional<z.ZodNullable<z.ZodString>>, z.ZodTransform<string, string | null | undefined>>;
         text_color: z.ZodPipe<z.ZodOptional<z.ZodNullable<z.ZodString>>, z.ZodTransform<string, string | null | undefined>>;
+        heading_font: z.ZodPipe<z.ZodOptional<z.ZodNullable<z.ZodString>>, z.ZodTransform<string, string | null | undefined>>;
+        body_font: z.ZodPipe<z.ZodOptional<z.ZodNullable<z.ZodString>>, z.ZodTransform<string, string | null | undefined>>;
         custom_css: z.ZodPipe<z.ZodOptional<z.ZodNullable<z.ZodString>>, z.ZodTransform<string, string | null | undefined>>;
     }, z.core.$strip>, unknown>;
     seo: z.ZodPreprocess<z.ZodObject<{
@@ -1488,6 +1490,8 @@ export declare function createDesignSchema({ siteName }: {
     page: {
         background: string;
         text_color: string;
+        heading_font: string;
+        body_font: string;
         custom_css: string;
     };
     sections: {
@@ -1706,6 +1710,8 @@ export declare function createDesignSchema({ siteName }: {
     page: {
         background: string;
         text_color: string;
+        heading_font: string;
+        body_font: string;
         custom_css: string;
     };
     seo: {

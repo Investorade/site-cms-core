@@ -19,6 +19,7 @@ import './design.css';
 import Section from './Section.astro';
 import { scopeCss } from '../../dist/lib/design-css.js';
 import { safeColor, type DesignPageData } from '../../dist/design.js';
+import { designFonts } from '../../dist/lib/design-fonts.js';
 
 interface Props {
 	page: Pick<DesignPageData, 'sections' | 'page' | 'title'>;
@@ -32,13 +33,17 @@ interface Props {
 }
 
 const { page, resolveImage = (src: string) => src, formEndpoint = 'https://forms.dadscampgrounds.com/submit', customSections } = Astro.props;
-const style = [safeColor(page.page?.background) && `background:${safeColor(page.page.background)}`, safeColor(page.page?.text_color) && `color:${safeColor(page.page.text_color)}`]
+// The page's own fonts (Page style), if picked: loaded here, on this page only.
+const fonts = designFonts(page.page);
+const style = [safeColor(page.page?.background) && `background:${safeColor(page.page.background)}`, safeColor(page.page?.text_color) && `color:${safeColor(page.page.text_color)}`, fonts.style]
 	.filter(Boolean)
 	.join(';');
 const pageCss = scopeCss(page.page?.custom_css, '.dz-page');
 const sections = page.sections.filter((s) => !s.hidden);
 ---
 
+{fonts.href && <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />}
+{fonts.href && <link rel="stylesheet" href={fonts.href} />}
 <div class="dz-page" style={style || undefined}>
 	{pageCss && <style is:inline set:html={pageCss} />}
 	{sections.map((section, i) => <Section section={section} index={i} resolveImage={resolveImage} formEndpoint={formEndpoint} customSections={customSections} />)}

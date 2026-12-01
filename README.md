@@ -124,6 +124,13 @@ export const designSchema = createDesignSchema({ siteName });
   `--design-header-offset` when it's shown. See Henderson, Injectco or site-starter for the three kinds.
 - Form blocks send to the shared forms service with one of the site's form IDs (its recipients stay in Site settings).
 
+## Page fonts (Designs)
+
+A design page can pick its own heading and body fonts (CMS → Designs → Page style), from `lib/design-fonts.ts`
+(Jost, Montserrat, Playfair Display…). `DesignPage` loads them from Google Fonts on that page only and sets
+`--design-font-heading` / `--design-font-body` and the site's `--heading-font` / `--body-font` (which custom sections
+use) on `.dz-page`. Empty: the site's Brand fonts. A site's visual-editor preview applies them with `designFonts()`.
+
 ## Custom sections (a site's own premium sections)
 
 Designs' built-in blocks cover most pages; a site can add its own sections for anything they can't do (a video hero,

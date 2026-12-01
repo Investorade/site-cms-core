@@ -52,6 +52,8 @@ fields:
     fields:
       - { name: background, label: Background colour, required: false, hint: "Any CSS colour or gradient, e.g. #faf7f2 or linear-gradient(#fff, #f4efe6). Empty: the site's." }
       - { name: text_color, label: Text colour, required: false, hint: "Any CSS colour. Empty: the site's." }
+      - { name: heading_font, label: Heading font, widget: select, options: ["Jost", "Montserrat", "Poppins", "Inter", "DM Sans", "Manrope", "Outfit", "Work Sans", "Raleway", "Lato", "Open Sans", "Oswald", "Bebas Neue", "Playfair Display", "Cormorant Garamond", "DM Serif Display", "Lora", "Merriweather"], required: false, hint: "This page only (e.g. to take another site's look). Empty: the site's." }
+      - { name: body_font, label: Body font, widget: select, options: ["Jost", "Montserrat", "Poppins", "Inter", "DM Sans", "Manrope", "Outfit", "Work Sans", "Raleway", "Lato", "Open Sans", "Oswald", "Bebas Neue", "Playfair Display", "Cormorant Garamond", "DM Serif Display", "Lora", "Merriweather"], required: false, hint: "This page only. Empty: the site's." }
       - { name: custom_css, label: Custom CSS (whole page), widget: code, default_language: css, output_code_only: true, required: false, hint: "Applies to this page only. No @import, scripts or outside url()." }
 
   - name: sections
