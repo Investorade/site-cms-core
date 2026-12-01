@@ -1,5 +1,12 @@
 # Release notes
 
+## 1.7.0
+
+Site settings → Brand for the AI connector and the AI builder: on sites that have a Brand settings file (brand: the
+site's colours, fonts and button corners, from site-starter as of December 2026), an AI with "Site settings too" can
+read and change it, like the header, footer and menu. So "make this site look like https://…" can set the whole look.
+Sites without a Brand file don't change.
+
 ## 1.6.1
 
 Photos uploaded in the CMS are made WebP, at most 2400 px, in the browser before they're saved: smaller files in the
