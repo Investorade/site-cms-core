@@ -3,6 +3,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { ImageAlt } from "../lib/image-alt.js";
 import { analyzePage } from "../lib/seo-report.js";
+import { readCmsConfig } from "../cms-config.js";
 /**
  * After the build, writes two files for Cloudflare and search engines:
  *
@@ -249,7 +250,42 @@ function writeSeoReport(root, outDir, pages, siteUrl, logger, images) {
         const value = text.match(pattern)?.[1]?.trim() ?? '';
         return value.replace(/^(["'])([\s\S]*)\1$/, '$2').replace(/\\"/g, '"').trim();
     };
+    // Sites whose pages are content files (JSON under src/content/, one CMS file entry each with its preview_path, e.g.
+    // Injectco): the page's CMS collection and file, and its SEO → Focus keyword, by the page's address.
+    const contentFiles = new Map();
+    try {
+        const config = readCmsConfig(root);
+        for (const c of config.collections ?? []) {
+            if (c.name === 'settings' || !Array.isArray(c.files))
+                continue;
+            for (const f of c.files) {
+                if (typeof f.file !== 'string' || !/^src\/content\/.+\.json$/.test(f.file) || typeof f.preview_path !== 'string')
+                    continue;
+                const address = `/${f.preview_path.replace(/^\/+|\/+$/g, '')}/`.replace(/^\/\/$/, '/');
+                if (!contentFiles.has(address))
+                    contentFiles.set(address, { collection: String(c.name), entry: String(f.name), file: f.file });
+            }
+        }
+    }
+    catch {
+        // No CMS config (a site without the CMS core's config): no content files.
+    }
+    const contentEntry = (p) => {
+        const hit = contentFiles.get(p);
+        if (!hit || !fs.existsSync(path.join(root, hit.file)))
+            return undefined;
+        let seo = {};
+        try {
+            seo = JSON.parse(fs.readFileSync(path.join(root, hit.file), 'utf8')).seo ?? {};
+        }
+        catch { }
+        const keywords = typeof seo.focus_keyword === 'string' ? seo.focus_keyword.split(',').map((k) => k.trim()).filter(Boolean) : [];
+        return { collection: hit.collection, entry: hit.entry, keywords: [...new Set(keywords)] };
+    };
     const entryFor = (p) => {
+        const fromContent = contentEntry(p);
+        if (fromContent)
+            return fromContent;
         const slug = p === '/' ? 'index' : decodeURIComponent(p.replace(/^\/|\/$/g, ''));
         let collection;
         let file;
