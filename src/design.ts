@@ -132,8 +132,20 @@ export const designBlock = z.discriminatedUnion('_type', [
 ]);
 export type DesignBlock = z.output<typeof designBlock>;
 
+/**
+ * A site's own section, used as a block (custom sections: src/sections/custom/<name>.astro with its CMS fields in
+ * <name>.json; README "Custom sections"). `_type` is custom_<name>; its fields are whatever its .json defines, checked by
+ * the CMS, and passed to the component as props.
+ */
+export const CUSTOM_BLOCK = /^custom_[a-z0-9_]+$/;
+export const customBlock = z.object({ _type: z.string().regex(CUSTOM_BLOCK), hidden: z.boolean().default(false) }).passthrough();
+export type CustomBlock = z.output<typeof customBlock>;
+/** custom_<name> → <name> (the file name), or null for the built-in blocks. */
+export const customSectionName = (type: string) => (CUSTOM_BLOCK.test(type) ? type.slice('custom_'.length).replace(/_/g, '-') : null);
+
 export const designColumn = z.object({
-	blocks: z.preprocess((v) => v ?? [], z.array(designBlock)),
+	// The built-in blocks, then the site's custom sections (custom_<name>).
+	blocks: z.preprocess((v) => v ?? [], z.array(z.union([designBlock, customBlock]))),
 	align: z.enum(ALIGNS).optional(),
 	background: text,
 	padding: z.enum(SPACES).default('none'),

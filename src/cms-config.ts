@@ -3,6 +3,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import type { AstroIntegration } from 'astro';
 import YAML from 'yaml';
+import { checkCustomSectionMeta, customBlockType, type CustomSectionMeta } from './lib/custom-sections.ts';
 
 /**
  * The site's CMS config (/admin/config.yml), put together from the core's cms/*.yml and the site's cms/*.yml:
@@ -128,12 +129,60 @@ export function readCmsConfig(root: string): Obj {
 			...(profile.features.blog ? [posts] : []),
 			...siteCollections,
 			// Designs: free-design pages (any layout; header and footer optional), on sites that switch them on.
-			...(profile.features.designs ? [designs] : []),
+			...(profile.features.designs ? [withCustomSections(designs, root)] : []),
 			{ divider: true },
 			settings,
 		],
 	};
 	return fillWording(config, wordingFor(root, profile)) as Obj;
+}
+
+// ── Custom sections ──
+
+/**
+ * The site's custom sections (src/sections/custom/<name>.json, lib/custom-sections) added to the Designs blocks as
+ * block types custom_<name> ("★ <label>"), after the built-in ones. A broken .json stops the build with what's wrong.
+ */
+function withCustomSections(designs: Obj, root: string): Obj {
+	const dir = path.join(root, 'src/sections/custom');
+	if (!fs.existsSync(dir)) return designs;
+	const types: Obj[] = [];
+	for (const file of fs.readdirSync(dir).filter((f) => f.endsWith('.json')).sort()) {
+		const name = file.slice(0, -5);
+		let meta: unknown;
+		try {
+			meta = JSON.parse(fs.readFileSync(path.join(dir, file), 'utf8'));
+		} catch (ex) {
+			throw new Error(`src/sections/custom/${file} isn't valid JSON: ${(ex as Error).message}`);
+		}
+		const problems = checkCustomSectionMeta(name, meta);
+		if (!fs.existsSync(path.join(dir, `${name}.astro`))) problems.push(`src/sections/custom/${name}.astro is missing.`);
+		if (problems.length) throw new Error(`Custom section ${name}: ${problems.join(' ')}`);
+		const m = meta as CustomSectionMeta;
+		const first = m.fields.find((f) => f.widget === undefined || f.widget === 'string');
+		types.push({
+			name: customBlockType(name),
+			label: `★ ${m.label}`,
+			...(m.description ? { hint: m.description } : {}),
+			...(first ? { summary: `{{fields.${String(first.name)}}}` } : {}),
+			fields: [{ name: 'hidden', label: 'Hide', widget: 'boolean', default: false, required: false }, ...m.fields],
+		});
+	}
+	if (!types.length) return designs;
+	const copy = structuredClone(designs);
+	// sections → columns → blocks: its types get the custom ones.
+	const find = (fields: unknown): Obj | undefined => {
+		for (const f of (Array.isArray(fields) ? fields : []) as Obj[]) {
+			if (f.name === 'blocks' && Array.isArray(f.types)) return f;
+			const inner = find(f.fields);
+			if (inner) return inner;
+		}
+		return undefined;
+	};
+	const blocks = find(copy.fields);
+	if (!blocks) throw new Error('Designs: no blocks field to add custom sections to.');
+	blocks.types = [...(blocks.types as Obj[]), ...types];
+	return copy;
 }
 
 // ── Site type, features and wording ──

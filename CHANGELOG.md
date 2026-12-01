@@ -1,5 +1,13 @@
 # Release notes
 
+## 1.9.0
+
+Custom sections: a site's own premium sections (any HTML, CSS and script) used in Designs like blocks, with their own
+CMS fields (README, "Custom sections"). Each is src/sections/custom/<name>.astro and <name>.json; the CMS config adds it
+as a Designs block type custom_<name> ("★ <label>"), DesignPage renders it with the site's component
+(customSections prop, lib/custom-sections), and the AI connector's rules list its fields. Sites without
+src/sections/custom don't change.
+
 ## 1.8.1
 
 The SEO score works on sites whose pages are content files (Injectco): the SEO report links each page to its CMS
