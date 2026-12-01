@@ -46,7 +46,7 @@ export interface PageReport {
     path: string;
     url: string;
     /** The CMS collection and entry this page is edited in, if any. */
-    collection?: 'pages' | 'posts' | 'designs';
+    collection?: string;
     entry?: string;
     title: string;
     description: string;
@@ -59,7 +59,8 @@ export interface PageReport {
 }
 /** What the page's CMS file says (src/content/pages or src/content/posts). */
 export interface EntryInfo {
-    collection: 'pages' | 'posts' | 'designs';
+    /** pages, posts, designs, or (content-file sites) the CMS file collection the page's content file is in. */
+    collection: string;
     entry: string;
     keywords: string[];
     excerpt?: string;
