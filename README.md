@@ -124,6 +124,27 @@ export const designSchema = createDesignSchema({ siteName });
   `--design-header-offset` when it's shown. See Henderson, Injectco or site-starter for the three kinds.
 - Form blocks send to the shared forms service with one of the site's form IDs (its recipients stay in Site settings).
 
+## Custom sections (a site's own premium sections)
+
+Designs' built-in blocks cover most pages; a site can add its own sections for anything they can't do (a video hero,
+a carousel, an animated timeline…), with any HTML, CSS and script, and fields the CMS edits. Each is two files:
+
+- `src/sections/custom/<name>.astro`: the section. It gets its fields as props, plus `blockId` (unique on the page) and
+  `resolveImage` (for image fields). Scoped `<style>` and a `<script>` are fine; keep it self-contained.
+- `src/sections/custom/<name>.json`: `{ "label": "Video hero", "description": "…", "fields": [ …CMS fields… ], "example": { … } }`.
+  Fields are Sveltia CMS fields (string, text, image, file, select, boolean, number, list, object…); `_type`, `hidden`,
+  `blockId` and `resolveImage` are taken.
+
+The CMS config adds each as a Designs block type `custom_<name>` ("★ Video hero") with those fields, so editors, the
+visual editor and the AI connector can use it on any Designs page (a full-width one: a section with width full and no
+padding). A broken .json stops the build with what's wrong. The site's design route passes the components:
+
+```astro
+import { customSections } from '@investorade/site-cms-core/lib/custom-sections';
+const custom = customSections(import.meta.glob('../sections/custom/*.astro', { eager: true }));
+<DesignPage page={design.data} customSections={custom} />
+```
+
 ## Sites on Cloudflare Pages
 
 A site whose domain's DNS is outside Cloudflare stays on Pages (Workers need the DNS in Cloudflare). The AI connector

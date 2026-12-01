@@ -330,8 +330,21 @@ export declare const designBlock: z.ZodDiscriminatedUnion<[z.ZodObject<{
     custom_css: z.ZodPipe<z.ZodOptional<z.ZodNullable<z.ZodString>>, z.ZodTransform<string, string | null | undefined>>;
 }, z.core.$strip>], "_type">;
 export type DesignBlock = z.output<typeof designBlock>;
+/**
+ * A site's own section, used as a block (custom sections: src/sections/custom/<name>.astro with its CMS fields in
+ * <name>.json; README "Custom sections"). `_type` is custom_<name>; its fields are whatever its .json defines, checked by
+ * the CMS, and passed to the component as props.
+ */
+export declare const CUSTOM_BLOCK: RegExp;
+export declare const customBlock: z.ZodObject<{
+    _type: z.ZodString;
+    hidden: z.ZodDefault<z.ZodBoolean>;
+}, z.core.$loose>;
+export type CustomBlock = z.output<typeof customBlock>;
+/** custom_<name> → <name> (the file name), or null for the built-in blocks. */
+export declare const customSectionName: (type: string) => string | null;
 export declare const designColumn: z.ZodObject<{
-    blocks: z.ZodPreprocess<z.ZodArray<z.ZodDiscriminatedUnion<[z.ZodObject<{
+    blocks: z.ZodPreprocess<z.ZodArray<z.ZodUnion<readonly [z.ZodDiscriminatedUnion<[z.ZodObject<{
         _type: z.ZodLiteral<"heading">;
         hidden: z.ZodDefault<z.ZodBoolean>;
         eyebrow: z.ZodPipe<z.ZodOptional<z.ZodNullable<z.ZodString>>, z.ZodTransform<string, string | null | undefined>>;
@@ -630,7 +643,10 @@ export declare const designColumn: z.ZodObject<{
         hidden: z.ZodDefault<z.ZodBoolean>;
         custom_html: z.ZodPipe<z.ZodOptional<z.ZodNullable<z.ZodString>>, z.ZodTransform<string, string | null | undefined>>;
         custom_css: z.ZodPipe<z.ZodOptional<z.ZodNullable<z.ZodString>>, z.ZodTransform<string, string | null | undefined>>;
-    }, z.core.$strip>], "_type">>, unknown>;
+    }, z.core.$strip>], "_type">, z.ZodObject<{
+        _type: z.ZodString;
+        hidden: z.ZodDefault<z.ZodBoolean>;
+    }, z.core.$loose>]>>, unknown>;
     align: z.ZodOptional<z.ZodEnum<{
         left: "left";
         center: "center";
@@ -707,7 +723,7 @@ export declare const designSection: z.ZodObject<{
     }, z.core.$strip>, unknown>;
     reverse_on_mobile: z.ZodDefault<z.ZodBoolean>;
     columns: z.ZodPreprocess<z.ZodArray<z.ZodObject<{
-        blocks: z.ZodPreprocess<z.ZodArray<z.ZodDiscriminatedUnion<[z.ZodObject<{
+        blocks: z.ZodPreprocess<z.ZodArray<z.ZodUnion<readonly [z.ZodDiscriminatedUnion<[z.ZodObject<{
             _type: z.ZodLiteral<"heading">;
             hidden: z.ZodDefault<z.ZodBoolean>;
             eyebrow: z.ZodPipe<z.ZodOptional<z.ZodNullable<z.ZodString>>, z.ZodTransform<string, string | null | undefined>>;
@@ -1006,7 +1022,10 @@ export declare const designSection: z.ZodObject<{
             hidden: z.ZodDefault<z.ZodBoolean>;
             custom_html: z.ZodPipe<z.ZodOptional<z.ZodNullable<z.ZodString>>, z.ZodTransform<string, string | null | undefined>>;
             custom_css: z.ZodPipe<z.ZodOptional<z.ZodNullable<z.ZodString>>, z.ZodTransform<string, string | null | undefined>>;
-        }, z.core.$strip>], "_type">>, unknown>;
+        }, z.core.$strip>], "_type">, z.ZodObject<{
+            _type: z.ZodString;
+            hidden: z.ZodDefault<z.ZodBoolean>;
+        }, z.core.$loose>]>>, unknown>;
         align: z.ZodOptional<z.ZodEnum<{
             left: "left";
             center: "center";
@@ -1123,7 +1142,7 @@ export declare function createDesignSchema({ siteName }: {
         }, z.core.$strip>, unknown>;
         reverse_on_mobile: z.ZodDefault<z.ZodBoolean>;
         columns: z.ZodPreprocess<z.ZodArray<z.ZodObject<{
-            blocks: z.ZodPreprocess<z.ZodArray<z.ZodDiscriminatedUnion<[z.ZodObject<{
+            blocks: z.ZodPreprocess<z.ZodArray<z.ZodUnion<readonly [z.ZodDiscriminatedUnion<[z.ZodObject<{
                 _type: z.ZodLiteral<"heading">;
                 hidden: z.ZodDefault<z.ZodBoolean>;
                 eyebrow: z.ZodPipe<z.ZodOptional<z.ZodNullable<z.ZodString>>, z.ZodTransform<string, string | null | undefined>>;
@@ -1422,7 +1441,10 @@ export declare function createDesignSchema({ siteName }: {
                 hidden: z.ZodDefault<z.ZodBoolean>;
                 custom_html: z.ZodPipe<z.ZodOptional<z.ZodNullable<z.ZodString>>, z.ZodTransform<string, string | null | undefined>>;
                 custom_css: z.ZodPipe<z.ZodOptional<z.ZodNullable<z.ZodString>>, z.ZodTransform<string, string | null | undefined>>;
-            }, z.core.$strip>], "_type">>, unknown>;
+            }, z.core.$strip>], "_type">, z.ZodObject<{
+                _type: z.ZodString;
+                hidden: z.ZodDefault<z.ZodBoolean>;
+            }, z.core.$loose>]>>, unknown>;
             align: z.ZodOptional<z.ZodEnum<{
                 left: "left";
                 center: "center";
@@ -1664,6 +1686,10 @@ export declare function createDesignSchema({ siteName }: {
                 hidden: boolean;
                 custom_html: string;
                 custom_css: string;
+            } | {
+                [x: string]: unknown;
+                _type: string;
+                hidden: boolean;
             })[];
             background: string;
             padding: "small" | "none" | "medium" | "large" | "xlarge";
@@ -1901,6 +1927,10 @@ export declare function createDesignSchema({ siteName }: {
                 hidden: boolean;
                 custom_html: string;
                 custom_css: string;
+            } | {
+                [x: string]: unknown;
+                _type: string;
+                hidden: boolean;
             })[];
             background: string;
             padding: "small" | "none" | "medium" | "large" | "xlarge";

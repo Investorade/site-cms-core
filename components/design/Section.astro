@@ -9,9 +9,10 @@ interface Props {
 	index: number;
 	resolveImage: (src: string) => string | Promise<string>;
 	formEndpoint: string;
+	customSections?: Record<string, any>;
 }
 
-const { section, index, resolveImage, formEndpoint } = Astro.props;
+const { section, index, resolveImage, formEndpoint, customSections } = Astro.props;
 const scope = `dz-s-${index}`;
 const bg = section.background ?? { color: '', overlay: 0 };
 const bgImage = bg.image?.src ? await resolveImage(bg.image.src) : '';
@@ -61,7 +62,7 @@ const css = scopeCss(section.custom_css, `.${scope}`);
 						{column.blocks
 							.filter((b) => !b.hidden)
 							.map((block, bi) => (
-								<Block block={block} id={`dz-b-${index}-${ci}-${bi}`} resolveImage={resolveImage} formEndpoint={formEndpoint} />
+								<Block block={block} id={`dz-b-${index}-${ci}-${bi}`} resolveImage={resolveImage} formEndpoint={formEndpoint} customSections={customSections} />
 							))}
 					</div>
 				))

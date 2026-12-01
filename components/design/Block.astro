@@ -4,16 +4,23 @@ import Form from './Form.astro';
 import { md } from '../../dist/lib/markdown.js';
 import { isSafeUrl, sanitizeDesignHtml } from '../../dist/lib/sanitize-html.js';
 import { scopeCss } from '../../dist/lib/design-css.js';
-import { safeColor, videoEmbed, type DesignBlock } from '../../dist/design.js';
+import { customSectionName, safeColor, videoEmbed, type CustomBlock, type DesignBlock } from '../../dist/design.js';
 
 interface Props {
 	block: DesignBlock;
 	id: string;
 	resolveImage: (src: string) => string | Promise<string>;
 	formEndpoint: string;
+	/** The site's custom sections by file name (src/sections/custom/<name>.astro), from the site's design route. */
+	customSections?: Record<string, any>;
 }
 
-const { block, id, resolveImage, formEndpoint } = Astro.props;
+const { block, id, resolveImage, formEndpoint, customSections = {} } = Astro.props;
+// A custom section (custom_<name>): the site's own component, given the block's fields, its id and resolveImage.
+const customName = customSectionName(block._type);
+const Custom = customName ? customSections[customName] : undefined;
+if (customName && !Custom) console.warn(`[Designs] No custom section "${customName}" (src/sections/custom/${customName}.astro): block left out.`);
+const customProps = customName ? (() => { const { _type, hidden, ...fields } = block as unknown as CustomBlock; return fields; })() : {};
 const href = (link?: string) => (link && isSafeUrl(link) ? link : undefined);
 const ratio = (r: string) => (r === 'auto' ? undefined : `aspect-ratio:${r.replace(':', '/')}`);
 const img = async (image?: { src: string; alt?: string; width?: number; height?: number }) =>
@@ -199,6 +206,7 @@ const align = 'align' in block && block.align ? `dz-align-${block.align}` : '';
 		</div>
 	)
 }
+{Custom && <div class:list={['dz-block dz-custom', `dz-custom-${customName}`]}><Custom {...customProps} blockId={id} resolveImage={resolveImage} /></div>}
 {block._type === 'form' && <Form block={block} id={id} endpoint={formEndpoint} />}
 {block._type === 'divider' && <hr class={`dz-block dz-divider dz-divider-${block.style}`} />}
 {block._type === 'spacer' && <div class={`dz-block dz-spacer dz-spacer-${block.size}`} aria-hidden="true" />}
